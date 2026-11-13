@@ -24,7 +24,11 @@ Portable sources use the common `SKILL.md` format with only `name` and `descript
 | Codex | `.agents/skills` | `~/.agents/skills` | `$<skill-name>` |
 | Kimi Code CLI | `.kimi/skills` | `~/.kimi/skills` | `/skill:<skill-name>` |
 
-The three `cc-*` skills are Claude Code-specific, and `codex-check-quota` is Codex-specific. Other registered skills declare their supported targets in `registry.json`.
+The three `cc-*` skills are Claude Code-specific, and `codex-check-quota` and `codex-repair-proxy` are Codex-specific. Other registered skills declare their supported targets in `registry.json`.
+
+## Codex operations
+
+[codex-repair-proxy](skills/codex/codex-repair-proxy/SKILL.md) restores a Linux or SSH-hosted Codex app-server after proxy failure: discover existing proxies, persist the actual launch environment, restart only the intended service, and verify a completed inference turn through that service. It includes Unix-socket/WebSocket transport diagnostics and rollback guidance.
 
 ## Internal workflow skills
 

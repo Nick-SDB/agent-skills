@@ -83,6 +83,15 @@
       "version": "1.0.0"
     },
     {
+      "category": "codex",
+      "name": "codex-repair-proxy",
+      "source": "skills/codex/codex-repair-proxy",
+      "targets": [
+        "codex"
+      ],
+      "version": "1.0.0"
+    },
+    {
       "category": "dsh",
       "name": "codex-route",
       "source": "skills/dsh/codex-route",
