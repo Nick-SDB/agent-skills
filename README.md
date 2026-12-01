@@ -82,6 +82,7 @@ python3 tools/skillctl.py validate
 | Skill | Upstream | Upstream version | Commit | Local version | License |
 |---|---|---|---|---|---|
 | [git-commit](skills/general/git-commit/SKILL.md) | [github/awesome-copilot](https://github.com/github/awesome-copilot) | Not declared | [4f4796f0bf30](https://github.com/github/awesome-copilot/tree/4f4796f0bf30e105700f97ed8408c12b6aa95e06) | 1.0.0 | MIT |
+| [humanizer-zh](skills/general/humanizer-zh/SKILL.md) | [op7418/Humanizer-zh](https://github.com/op7418/Humanizer-zh) | Not declared | [f4518a8eab97](https://github.com/op7418/Humanizer-zh/tree/f4518a8eab97b8bfebc66a89d34320a89bef6930) | 1.0.0 | MIT |
 | [planning-with-files](skills/general/planning-with-files/SKILL.md) | [OthmanAdi/planning-with-files](https://github.com/OthmanAdi/planning-with-files) | 3.20.0 | [2fbbd77ba9a7](https://github.com/OthmanAdi/planning-with-files/tree/2fbbd77ba9a74cddb9504285935ef9ae0837cdec) | 1.1.0 | MIT |
 <!-- skillctl:external-sources:end -->
 

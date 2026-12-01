@@ -793,7 +793,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     import_parser = subparsers.add_parser("import", help="import a pinned GitHub skill with provenance")
     import_parser.add_argument("--repo", required=True)
-    import_parser.add_argument("--path", required=True, help="skill directory within upstream repository")
+    import_parser.add_argument("--path", required=True, help="skill directory within upstream repository (use . for the repository root)")
     import_parser.add_argument("--ref", required=True, help="tag, branch, or full commit; resolved to a fixed SHA")
     import_parser.add_argument("--license-path", required=True, help="reviewed upstream license file")
     import_parser.add_argument("--license-id", help="reviewed license identifier if not in upstream frontmatter")

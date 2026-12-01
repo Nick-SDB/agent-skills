@@ -71,7 +71,8 @@ def metadata(source):
     if not isinstance(data["commit"], str) or not SHA.fullmatch(data["commit"]):
         raise SourceError("upstream commit must be a full 40-character SHA")
     clean_text(data["requested_ref"], "requested_ref")
-    safe_path(data["skill_path"])
+    if data["skill_path"] != ".":
+        safe_path(data["skill_path"])
     if data["upstream_version"] is not None:
         clean_text(data["upstream_version"], "upstream_version")
     license_info = data["license"]
@@ -217,7 +218,7 @@ def prepare_import(args):
         repo = repo[:-4]
     if not REPO.fullmatch(repo):
         raise SourceError("import currently supports GitHub HTTPS repositories only")
-    path = safe_path(args.path)
+    path = "." if args.path == "." else safe_path(args.path)
     license_path = safe_path(args.license_path)
     clean_text(args.ref, "ref")
     api = "https://api.github.com/repos/" + repo[len("https://github.com/"):]
@@ -228,11 +229,15 @@ def prepare_import(args):
     if tree.get("truncated"):
         raise SourceError("upstream tree is truncated; cannot safely import a partial skill")
     selected = {}
-    prefix = path + "/"
+    prefix = "" if path == "." else path + "/"
+    root_directories = {"adapters", "agents", "assets", "references", "scripts"}
     for item in tree["tree"]:
         name = item["path"]
-        if not name.startswith(prefix) and name != license_path:
-            continue
+        if name != license_path:
+            if not name.startswith(prefix):
+                continue
+            if path == "." and name != "SKILL.md" and name.split("/", 1)[0] not in root_directories:
+                continue
         if item["type"] == "tree":
             continue
         if item["type"] != "blob" or item.get("mode") not in {"100644", "100755"}:

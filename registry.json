@@ -215,6 +215,18 @@
     },
     {
       "category": "general",
+      "name": "humanizer-zh",
+      "source": "skills/general/humanizer-zh",
+      "targets": [
+        "claude-code",
+        "codex",
+        "kimi"
+      ],
+      "version": "1.0.0",
+      "origin": "external"
+    },
+    {
+      "category": "general",
       "name": "install-openspec",
       "source": "skills/general/install-openspec",
       "targets": [

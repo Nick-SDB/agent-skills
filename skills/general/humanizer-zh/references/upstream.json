@@ -1,0 +1,32 @@
+{
+  "format_version": 1,
+  "repository": "https://github.com/op7418/Humanizer-zh",
+  "requested_ref": "f4518a8eab97b8bfebc66a89d34320a89bef6930",
+  "commit": "f4518a8eab97b8bfebc66a89d34320a89bef6930",
+  "skill_path": ".",
+  "upstream_version": null,
+  "license": {
+    "id": "MIT",
+    "local_path": "references/LICENSE"
+  },
+  "files": [
+    {
+      "upstream_path": "SKILL.md",
+      "local_path": "SKILL.md",
+      "sha256": "95627fd4437d886f98032ccc62d79136e6310f1fc04e354bb86431795ff206df"
+    },
+    {
+      "upstream_path": "LICENSE",
+      "local_path": "references/LICENSE",
+      "sha256": "aa00e74769e1b9d8e7fa7094dbfcca9b129a0ded6dce1cf4da050b99146d2fa7"
+    }
+  ],
+  "local_files": {
+    "SKILL.md": "5e83f4f70230df3be622bf01ad7b7e7e48c4535ed5a801398251c4a37c196036",
+    "references/LICENSE": "aa00e74769e1b9d8e7fa7094dbfcca9b129a0ded6dce1cf4da050b99146d2fa7"
+  },
+  "adaptations": [
+    "Retained only name and description in portable frontmatter; preserved the upstream body and added attribution links.",
+    "Copied the selected upstream license unchanged. No hooks or upstream code were executed during import."
+  ]
+}
