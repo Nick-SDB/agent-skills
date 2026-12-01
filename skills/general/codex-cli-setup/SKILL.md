@@ -108,21 +108,23 @@ readlink "/proc/$PID/exe"
 "/proc/$PID/exe" --version
 ```
 
-结合该聊天的错误日志，确认它实际尝试启动的 `codex-code-mode-host` 路径。`/proc/<PID>/exe` 显示 `(deleted)`，说明正在运行的是已被替换的旧文件；进程仍能工作，但不会自动切换到新 wrapper。已观察到旧后台服务为 0.162.1、PATH 入口为 0.163.0，服务仍查找 `/usr/local/bin/codex-code-mode-host` 的情况。
+结合该聊天的错误日志，确认它实际尝试启动的 `codex-code-mode-host` 路径。`/proc/<PID>/exe` 显示 `(deleted)`，说明正在运行的是已被替换的旧文件；进程仍能工作，但不会自动切换到新 wrapper。已观察到旧后台服务为 0.162.1、PATH 入口为 0.163.0，服务仍查找 `codex-code-mode-host` 的情况。
 
 处理方式按会话状态选择：
 
 - 正常升级：在当前任务可中断时，通过客户端断开并重新连接该 SSH 主机，使其重建远程后台服务。随后再次检查实际服务的 PID、可执行路径和版本。关闭一个聊天或重开 TUI 不代表后台服务已经重启；不要无差别 `pkill codex`。
-- 保留现有会话的兼容修复：若报错路径缺失，且旧版完整包树还在，可在报错的精确位置创建一个指向**正在运行的旧服务同版本**宿主的软链接。例如下例仅适用于已确认 `/opt/codex` 与旧服务版本相同的情况：
+- 保留现有会话的兼容修复：若报错路径缺失，且旧版完整包树还在，可在报错的精确位置创建一个指向**正在运行的旧服务同版本**宿主的软链接。例如下例仅适用于已确认 `$OLD_PREFIX` 与旧服务版本相同的情况：
 
   ```bash
-  HOST=/opt/codex/package/vendor/x86_64-unknown-linux-musl/bin/codex-code-mode-host
-  test -x "$HOST" && "$HOST" --help
+  # Set OLD_PREFIX and OLD_TARGET from the old package tree.
+  # Set HOST_LINK to the exact missing path reported by the service.
+  : "${OLD_PREFIX:?}" "${OLD_TARGET:?}" "${HOST_LINK:?}"
+  HOST="$OLD_PREFIX/package/vendor/$OLD_TARGET/bin/codex-code-mode-host"
   # 只在目标既不存在也不是悬空链接时创建；不覆盖已有文件
-  if [ ! -e /usr/local/bin/codex-code-mode-host ] && [ ! -L /usr/local/bin/codex-code-mode-host ]; then
-    ln -s "$HOST" /usr/local/bin/codex-code-mode-host
+  if [ -x "$HOST" ] && "$HOST" --help && [ ! -e "$HOST_LINK" ] && [ ! -L "$HOST_LINK" ]; then
+    ln -s "$HOST" "$HOST_LINK"
   fi
-  /usr/local/bin/codex-code-mode-host --help
+  "$HOST_LINK" --help
   ```
 
   这是旧服务的配套宿主兼容链接，不是把主程序用软链接装进 PATH。不要将旧服务的宿主链接到最新版，也不要把它当作正常安装的替代。记录链接目标，在旧服务退出前保留对应包树；后续重连并验证新服务后再清理这项兼容链接。
